@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_cream">
+
+    <!-- Под Meizu Note 9: экран 360 x 748 dp, снизу 48dp занимает системная панель кнопок, сверху ~28dp строка состояния.
+         Макет в PDF на 780dp, поэтому круг с галочкой и карточка чуть уменьшены: кнопка "Новый расчет" заканчивается на 595dp.
+         Две версии экрана (обычный / счёт разделён) живут в ОДНОМ файле: нижний блок (layoutSplit) и строка tvSplitInfo
+         переключаются из кода. Кнопка "Новый расчет" стоит на фиксированном месте, как в макете. -->
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingBottom="132dp"
+        android:scrollbars="none">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ImageButton
+                android:id="@+id/btnMenu"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="top|start"
+                android:layout_marginTop="46dp"
+                android:layout_marginStart="28dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="@string/cd_menu"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_menu" />
+
+            <ImageButton
+                android:id="@+id/btnInfo"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="top|end"
+                android:layout_marginTop="46dp"
+                android:layout_marginEnd="28dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="@string/cd_info"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_info" />
+
+            <TextView
+                style="@style/TitleTextStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="38dp"
+                android:text="@string/title_calculator" />
+
+            <TextView
+                style="@style/ScriptTextStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="58dp"
+                android:text="@string/subtitle_result" />
+
+            <!-- Снежинки -->
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_gravity="top|start"
+                android:layout_marginTop="86dp"
+                android:layout_marginStart="73dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_snowflake" />
+
+            <ImageView
+                android:layout_width="35dp"
+                android:layout_height="35dp"
+                android:layout_gravity="top|end"
+                android:layout_marginTop="82dp"
+                android:layout_marginEnd="60dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_snowflake" />
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="top|start"
+                android:layout_marginTop="131dp"
+                android:layout_marginStart="27dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_snowflake" />
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="top|end"
+                android:layout_marginTop="134dp"
+                android:layout_marginEnd="32dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_snowflake" />
+
+            <ImageView
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_gravity="top|start"
+                android:layout_marginTop="171dp"
+                android:layout_marginStart="65dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_snowflake" />
+
+            <ImageView
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_gravity="top|end"
+                android:layout_marginTop="175dp"
+                android:layout_marginEnd="62dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_snowflake" />
+
+            <!-- Зелёный круг с галочкой -->
+            <ImageView
+                android:layout_width="108dp"
+                android:layout_height="108dp"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="96dp"
+                android:contentDescription="@null"
+                android:src="@drawable/img_check_circle" />
+
+            <!-- Всё, что ниже круга, идёт сверху вниз; скрытые блоки места не занимают -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top"
+                android:layout_marginTop="218dp"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/LabelTextStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:text="@string/result_done"
+                    android:textSize="24sp" />
+
+                <!-- "Счет разделен на 5 человек" (только на втором экране) -->
+                <TextView
+                    android:id="@+id/tvSplitInfo"
+                    style="@style/BodyTextStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="2dp"
+                    android:textSize="16sp"
+                    android:visibility="gone" />
+
+                <!-- Карточка с результатом (координаты внутри неё считаются от её угла) -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="176dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginStart="29dp"
+                    android:layout_marginEnd="29dp">
+
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/bg_frame_result" />
+
+                    <!-- Строка 1: сумма чека -->
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="top|start"
+                        android:layout_marginTop="36dp"
+                        android:layout_marginStart="25dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_receipt" />
+
+                    <TextView
+                        style="@style/ResultTextStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="top|start"
+                        android:layout_marginTop="37dp"
+                        android:layout_marginStart="55dp"
+                        android:text="@string/result_bill" />
+
+                    <TextView
+                        android:id="@+id/tvResultBill"
+                        style="@style/ResultTextStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="top|end"
+                        android:layout_marginTop="37dp"
+                        android:layout_marginEnd="37dp"
+                        android:text="@string/result_bill_value" />
+
+                    <!-- Строка 2: чаевые + процент рядом (работает и для 7%, и для 15%) -->
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="top|start"
+                        android:layout_marginTop="76dp"
+                        android:layout_marginStart="25dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_tips" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="top|start"
+                        android:layout_marginTop="77dp"
+                        android:layout_marginStart="55dp"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            style="@style/ResultTextStyle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/result_tip" />
+
+                        <TextView
+                            android:id="@+id/tvResultTipPercent"
+                            style="@style/ResultTextStyle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/result_tip_percent"
+                            android:textColor="@color/primary_green" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvResultTip"
+                        style="@style/ResultTextStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="top|end"
+                        android:layout_marginTop="77dp"
+                        android:layout_marginEnd="37dp"
+                        android:text="@string/result_tip_value" />
+
+                    <!-- Строка 3: итого (на втором экране подпись меняется на "Итого (с 1)") -->
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="top|start"
+                        android:layout_marginTop="116dp"
+                        android:layout_marginStart="25dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_wallet" />
+
+                    <TextView
+                        android:id="@+id/tvResultTotalLabel"
+                        style="@style/ResultTextStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="top|start"
+                        android:layout_marginTop="117dp"
+                        android:layout_marginStart="57dp"
+                        android:text="@string/result_total" />
+
+                    <TextView
+                        android:id="@+id/tvResultTotal"
+                        style="@style/ResultTextStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="top|end"
+                        android:layout_marginTop="115dp"
+                        android:layout_marginEnd="37dp"
+                        android:text="@string/result_total_value"
+                        android:textColor="@color/primary_green"
+                        android:textSize="20sp" />
+                </FrameLayout>
+
+                <!-- Разделить счет (только на первом экране) -->
+                <LinearLayout
+                    android:id="@+id/layoutSplit"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/LabelTextStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginStart="29dp"
+                        android:text="@string/label_split"
+                        android:textSize="18sp" />
+
+                    <!-- Поле со вшитой кнопкой "Рассчитать" справа -->
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="41dp"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginStart="29dp"
+                        android:layout_marginEnd="29dp"
+                        android:background="@drawable/shape_input_field">
+
+                        <EditText
+                            android:id="@+id/etPeople"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@android:color/transparent"
+                            android:fontFamily="@font/font_body"
+                            android:gravity="center_vertical"
+                            android:hint="@string/hint_people"
+                            android:imeOptions="actionDone"
+                            android:importantForAutofill="no"
+                            android:inputType="number"
+                            android:maxLength="2"
+                            android:maxLines="1"
+                            android:paddingStart="18dp"
+                            android:paddingEnd="110dp"
+                            android:textColor="@color/text_brown"
+                            android:textColorHint="@color/text_hint"
+                            android:textSize="16sp" />
+
+                        <android.widget.Button
+                            android:id="@+id/btnSplit"
+                            style="@style/ButtonRedStyle"
+                            android:layout_width="103dp"
+                            android:layout_height="match_parent"
+                            android:layout_gravity="end"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:paddingStart="0dp"
+                            android:paddingEnd="0dp"
+                            android:text="@string/button_split"
+                            android:textSize="14sp" />
+                    </FrameLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <android.widget.Button
+                android:id="@+id/btnNewCalculation"
+                style="@style/ButtonRedStyle"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="549dp"
+                android:layout_marginStart="29dp"
+                android:layout_marginEnd="29dp"
+                android:text="@string/button_new_calculation" />
+
+        </FrameLayout>
+    </ScrollView>
+
+    <!-- Нижняя панель стоит ВНЕ ScrollView, поэтому не прокручивается -->
+    <include
+        android:id="@+id/navBar"
+        layout="@layout/include_nav_calculator"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="64dp" />
+
+</FrameLayout>

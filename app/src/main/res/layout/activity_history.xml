@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_cream">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingBottom="132dp"
+        android:scrollbars="none">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ImageButton
+                android:id="@+id/btnMenu"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="top|start"
+                android:layout_marginTop="46dp"
+                android:layout_marginStart="28dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="@string/cd_menu"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_menu" />
+
+            <ImageButton
+                android:id="@+id/btnClearHistory"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="top|end"
+                android:layout_marginTop="46dp"
+                android:layout_marginEnd="28dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="@string/cd_delete"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_delete" />
+
+            <TextView
+                style="@style/TitleTextStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="38dp"
+                android:text="@string/title_calculator" />
+
+            <TextView
+                style="@style/ScriptTextStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="61dp"
+                android:text="@string/subtitle_history" />
+
+            <!-- Надпись, если история пуста -->
+            <TextView
+                android:id="@+id/tvHistoryEmpty"
+                style="@style/BodyTextStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="200dp"
+                android:text="@string/history_empty"
+                android:visibility="gone" />
+
+            <!-- Сюда из кода добавляются карточки истории -->
+            <LinearLayout
+                android:id="@+id/layoutHistoryList"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="120dp"
+                android:layout_marginStart="29dp"
+                android:layout_marginEnd="29dp"
+                android:orientation="vertical" />
+
+        </FrameLayout>
+    </ScrollView>
+
+    <!-- Нижняя панель стоит ВНЕ ScrollView, поэтому не прокручивается -->
+    <include
+        android:id="@+id/navBar"
+        layout="@layout/include_nav_history"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="64dp" />
+
+</FrameLayout>

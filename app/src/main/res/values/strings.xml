@@ -1,0 +1,91 @@
+<resources>
+    <string name="app_name">Christmas Tip</string>
+    <!-- Общее -->
+    <string name="title_calculator">Calculator</string>
+    <string name="subtitle_result">Result</string>
+    <string name="subtitle_history">History</string>
+    <string name="subtitle_about_app">About App</string>
+    <string name="subtitle_about_author">About Author</string>
+    <!-- Описания иконок -->
+    <string name="cd_menu">Меню</string>
+    <string name="cd_info">О приложении</string>
+    <string name="cd_back">Назад</string>
+    <string name="cd_delete">Очистить историю</string>
+    <string name="cd_nav_calculator">Калькулятор</string>
+    <string name="cd_nav_author">Об авторе</string>
+    <string name="cd_nav_history">История</string>
+    <!-- Заставка -->
+    <string name="splash_title">CHRISTMAS</string>
+    <string name="splash_subtitle">Calculator of Tip</string>
+    <string name="button_continue">Продолжить</string>
+    <!-- Калькулятор -->
+    <string name="label_bill">Сумма чека</string>
+    <string name="hint_bill">Введите сумму чека</string>
+    <string name="label_choose_tip">Выберите процент чаевых</string>
+    <string name="percent_10">10%</string>
+    <string name="percent_15">15%</string>
+    <string name="percent_20">20%</string>
+    <string name="button_calculate">Рассчитать</string>
+    <!-- Результат -->
+    <string name="result_done">Расчет выполнен!</string>
+    <string name="result_bill">Сумма чека</string>
+    <string name="result_tip">Чаевые</string>
+    <string name="result_tip_percent">(15%)</string>
+    <string name="result_total">Итого</string>
+    <string name="result_bill_value">1250, 00</string>
+    <string name="result_tip_value">187, 50</string>
+    <string name="result_total_value">1437, 50</string>
+    <string name="button_new_calculation">Новый расчет</string>
+    <!-- О приложении -->
+    <string name="about_app_name">Калькулятор чаевых</string>
+    <string name="about_app_version">Version: 1.0</string>
+    <string name="about_app_description">Приложение поможет вам быстро рассчитать размер чаевых и итоговую сумму к оплате</string>
+    <string name="about_app_feature_1">Выбор процента чаевых: 10%, 15%, 20%</string>
+    <string name="about_app_feature_2">Мгновенный расчет суммы чаевых</string>
+    <string name="about_app_feature_3">История всех расчетов</string>
+    <!-- Об авторе -->
+    <string name="author_name">Щукина Анастасия Валерьевна</string>
+    <string name="author_group">Группа: 404ИС-23</string>
+    <string name="author_project">Индивидуальный проект на тему “Калькулятор чаевых” по дисциплине “МДК.01.03. Разработка мобильный приложений”</string>
+    <string name="author_supervisor">Руководитель проекта:\nКусков Федор Витальевич</string>
+
+    <!-- Меню -->
+    <string name="menu_calculator">Калькулятор</string>
+    <string name="menu_history">История</string>
+    <string name="menu_author">Об авторе</string>
+    <string name="menu_about_app">О приложении</string>
+
+    <!-- Ошибка ввода -->
+    <string name="error_bill">Введите сумму чека больше нуля</string>
+
+    <!-- Форматы для подстановки чисел из кода -->
+    <string name="percent_format">%d%%</string>
+    <string name="result_tip_percent_format">(%d%%)</string>
+    <string name="history_tip_format">Чаевые: %1$s</string>
+    <string name="history_total_format">Итого: %1$s</string>
+
+    <!-- История -->
+    <string name="history_empty">История пока пуста</string>
+    <string name="dialog_clear_title">Очистить историю?</string>
+    <string name="dialog_clear_message">Все сохранённые расчёты будут удалены</string>
+    <string name="dialog_clear_yes">Очистить</string>
+    <string name="dialog_clear_no">Отмена</string>
+
+    <string name="label_custom_percent">Выберите свой процент</string>
+    <string name="hint_custom_percent">Введите процент чаевых</string>
+    <string name="label_split">Разделить счет</string>
+    <string name="hint_people">Введите количество</string>
+    <string name="button_split">Рассчитать</string>
+    <string name="result_total_per_person">Итого (с 1)</string>
+    <string name="history_total_split_format">Итого (с 1 человека): %1$s</string>
+    <string name="error_percent">Введите процент от 1 до 99</string>
+    <string name="error_people">Введите количество человек от 2 до 99</string>
+    <!-- Склонение: на 2 человека / на 5 человек / на 21 человека -->
+    <plurals name="result_split_info">
+        <item quantity="one">Счет разделен на %d человека</item>
+        <item quantity="few">Счет разделен на %d человека</item>
+        <item quantity="many">Счет разделен на %d человек</item>
+        <item quantity="other">Счет разделен на %d человека</item>
+    </plurals>
+
+</resources>

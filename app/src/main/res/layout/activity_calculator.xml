@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_cream">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingBottom="132dp"
+        android:scrollbars="none">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ImageButton
+                android:id="@+id/btnMenu"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="top|start"
+                android:layout_marginTop="46dp"
+                android:layout_marginStart="28dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="@string/cd_menu"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_menu" />
+
+            <ImageButton
+                android:id="@+id/btnInfo"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_gravity="top|end"
+                android:layout_marginTop="46dp"
+                android:layout_marginEnd="28dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="@string/cd_info"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_info" />
+
+            <TextView
+                style="@style/TitleTextStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="38dp"
+                android:text="@string/title_calculator" />
+
+            <!-- Зелёный баннер -->
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="145dp"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="100dp"
+                android:layout_marginStart="29dp"
+                android:layout_marginEnd="29dp"
+                android:contentDescription="@null"
+                android:scaleType="fitXY"
+                android:src="@drawable/bg_banner" />
+
+            <!-- Круг с кошельком -->
+            <ImageView
+                android:layout_width="112dp"
+                android:layout_height="112dp"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="116dp"
+                android:contentDescription="@null"
+                android:src="@drawable/img_receipt_circle" />
+
+            <!-- Сумма чека -->
+            <TextView
+                style="@style/LabelTextStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|start"
+                android:layout_marginTop="262dp"
+                android:layout_marginStart="29dp"
+                android:text="@string/label_bill"
+                android:textSize="18sp" />
+
+            <EditText
+                android:id="@+id/etBill"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="297dp"
+                android:layout_marginStart="29dp"
+                android:layout_marginEnd="29dp"
+                android:background="@drawable/shape_input_field"
+                android:fontFamily="@font/font_body"
+                android:gravity="center_vertical"
+                android:hint="@string/hint_bill"
+                android:imeOptions="actionDone"
+                android:importantForAutofill="no"
+                android:inputType="numberDecimal"
+                android:maxLines="1"
+                android:paddingTop="0dp"
+                android:paddingBottom="0dp"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp"
+                android:textColor="@color/text_brown"
+                android:textColorHint="@color/text_hint"
+                android:textSize="16sp" />
+
+            <!-- Бантик -->
+            <ImageView
+                android:layout_width="45dp"
+                android:layout_height="62dp"
+                android:layout_gravity="top|end"
+                android:layout_marginTop="319dp"
+                android:layout_marginEnd="17dp"
+                android:contentDescription="@null"
+                android:src="@drawable/img_bow" />
+
+            <!-- Процент: готовые варианты -->
+            <TextView
+                style="@style/LabelTextStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|start"
+                android:layout_marginTop="351dp"
+                android:layout_marginStart="29dp"
+                android:text="@string/label_choose_tip"
+                android:textSize="18sp" />
+
+            <LinearLayout
+                android:id="@+id/layoutTip10"
+                android:layout_width="87dp"
+                android:layout_height="56dp"
+                android:layout_gravity="top|start"
+                android:layout_marginTop="391dp"
+                android:layout_marginStart="29dp"
+                android:background="@drawable/bg_chip_10"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center">
+                <TextView
+                    android:id="@+id/tvTip10"
+                    style="@style/PercentTextStyle"
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:background="@drawable/shape_circle_green"
+                    android:text="@string/percent_10" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layoutTip15"
+                android:layout_width="87dp"
+                android:layout_height="56dp"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="391dp"
+                android:background="@drawable/bg_chip_15"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center">
+                <TextView
+                    android:id="@+id/tvTip15"
+                    style="@style/PercentTextStyle"
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:background="@drawable/shape_circle_dark_red"
+                    android:text="@string/percent_15"
+                    android:textColor="@color/bg_cream" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layoutTip20"
+                android:layout_width="87dp"
+                android:layout_height="56dp"
+                android:layout_gravity="top|end"
+                android:layout_marginTop="391dp"
+                android:layout_marginEnd="29dp"
+                android:background="@drawable/bg_chip_20"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center">
+                <TextView
+                    android:id="@+id/tvTip20"
+                    style="@style/PercentTextStyle"
+                    android:layout_width="42dp"
+                    android:layout_height="42dp"
+                    android:background="@drawable/shape_circle_green"
+                    android:text="@string/percent_20" />
+            </LinearLayout>
+
+            <!-- Свой процент -->
+            <TextView
+                style="@style/LabelTextStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|start"
+                android:layout_marginTop="458dp"
+                android:layout_marginStart="29dp"
+                android:text="@string/label_custom_percent"
+                android:textSize="18sp" />
+
+            <EditText
+                android:id="@+id/etCustomPercent"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="493dp"
+                android:layout_marginStart="29dp"
+                android:layout_marginEnd="29dp"
+                android:background="@drawable/shape_input_field"
+                android:fontFamily="@font/font_body"
+                android:gravity="center_vertical"
+                android:hint="@string/hint_custom_percent"
+                android:imeOptions="actionDone"
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:maxLength="2"
+                android:maxLines="1"
+                android:paddingTop="0dp"
+                android:paddingBottom="0dp"
+                android:paddingStart="18dp"
+                android:paddingEnd="50dp"
+                android:textColor="@color/text_brown"
+                android:textColorHint="@color/text_hint"
+                android:textSize="16sp" />
+
+            <!-- Пряник  -->
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="44dp"
+                android:layout_gravity="top|end"
+                android:layout_marginTop="503dp"
+                android:layout_marginEnd="14dp"
+                android:contentDescription="@null"
+                android:src="@drawable/img_gingerbread_heart" />
+
+            <android.widget.Button
+                android:id="@+id/btnCalculate"
+                style="@style/ButtonRedStyle"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="566dp"
+                android:layout_marginStart="29dp"
+                android:layout_marginEnd="29dp"
+                android:text="@string/button_calculate" />
+
+        </FrameLayout>
+    </ScrollView>
+
+    <!-- Нижняя панель стоит ВНЕ ScrollView, поэтому не прокручивается -->
+    <include
+        android:id="@+id/navBar"
+        layout="@layout/include_nav_calculator"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="64dp" />
+
+</FrameLayout>

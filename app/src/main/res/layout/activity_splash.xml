@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_cream"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingTop="40dp">
+
+    <ImageView
+        android:layout_width="411dp"
+        android:layout_height="458dp"
+        android:layout_marginTop="60dp"
+        android:contentDescription="@null"
+        android:scaleType="fitCenter"
+        android:src="@drawable/img_christmas_tree" />
+
+    <TextView
+        style="@style/TitleTextStyle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="-80dp"
+        android:text="@string/splash_title"
+        android:textSize="28sp" />
+
+    <!-- Пустой View забирает всё свободное место и прижимает кнопку к низу -->
+    <TextView
+        style="@style/ScriptTextStyle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="-40dp"
+        android:text="@string/splash_subtitle"
+        android:textSize="24sp" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <android.widget.Button
+        android:id="@+id/btnContinue"
+        style="@style/ButtonRedStyle"
+        android:layout_width="235dp"
+        android:layout_height="46dp"
+        android:layout_marginBottom="80dp"
+        android:text="@string/button_continue" />
+
+</LinearLayout>
+

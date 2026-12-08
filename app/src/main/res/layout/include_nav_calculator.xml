@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="52dp"
+    android:background="@drawable/shape_nav_pill"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="6dp">
+
+    <LinearLayout
+        android:layout_width="55dp"
+        android:layout_height="match_parent"
+        android:gravity="center">
+
+        <ImageView
+            android:id="@+id/navCalculator"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/shape_nav_active"
+            android:contentDescription="@string/cd_nav_calculator"
+            android:padding="8dp"
+            android:src="@drawable/ic_nav_calculator"
+            android:tint="@color/bg_cream" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="55dp"
+        android:layout_height="match_parent"
+        android:gravity="center">
+
+        <ImageView
+            android:id="@+id/navAuthor"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:contentDescription="@string/cd_nav_author"
+            android:padding="8dp"
+            android:src="@drawable/ic_nav_author" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="55dp"
+        android:layout_height="match_parent"
+        android:gravity="center">
+
+        <ImageView
+            android:id="@+id/navHistory"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:contentDescription="@string/cd_nav_history"
+            android:padding="8dp"
+            android:src="@drawable/ic_nav_history" />
+    </LinearLayout>
+
+</LinearLayout>
+
