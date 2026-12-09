@@ -41,36 +41,33 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="top|center_horizontal"
-                android:layout_marginTop="58dp"
+                android:layout_marginTop="61dp"
                 android:text="@string/subtitle_about_app" />
 
-            <!-- Зелёный баннер -->
             <ImageView
                 android:layout_width="match_parent"
                 android:layout_height="165dp"
                 android:layout_gravity="top|center_horizontal"
-                android:layout_marginTop="117dp"
+                android:layout_marginTop="127dp"
                 android:layout_marginStart="29dp"
                 android:layout_marginEnd="29dp"
                 android:contentDescription="@null"
                 android:scaleType="fitXY"
                 android:src="@drawable/bg_banner" />
 
-            <!-- Круг с калькулятором -->
             <ImageView
                 android:layout_width="120dp"
                 android:layout_height="120dp"
                 android:layout_gravity="top|center_horizontal"
-                android:layout_marginTop="139dp"
+                android:layout_marginTop="149dp"
                 android:contentDescription="@null"
                 android:src="@drawable/img_calculator_circle" />
 
-            <!-- Шишка (выступает за баннер справа и снизу) -->
             <ImageView
                 android:layout_width="71dp"
                 android:layout_height="86dp"
                 android:layout_gravity="top|end"
-                android:layout_marginTop="226dp"
+                android:layout_marginTop="236dp"
                 android:layout_marginEnd="17dp"
                 android:contentDescription="@null"
                 android:src="@drawable/img_pinecone" />
@@ -80,16 +77,16 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="top|center_horizontal"
-                android:layout_marginTop="305dp"
+                android:layout_marginTop="315dp"
                 android:text="@string/about_app_name"
                 android:textSize="22sp" />
 
             <TextView
-                style="@style/ScriptTextStyleVersion"
+                style="@style/ScriptTextStyle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="top|center_horizontal"
-                android:layout_marginTop="321dp"
+                android:layout_marginTop="331dp"
                 android:text="@string/about_app_version" />
 
             <TextView
@@ -97,70 +94,147 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="top|center_horizontal"
-                android:layout_marginTop="368dp"
+                android:layout_marginTop="383dp"
                 android:layout_marginStart="28dp"
                 android:layout_marginEnd="28dp"
                 android:text="@string/about_app_description" />
 
-            <!-- Пункт 1 -->
-            <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:layout_gravity="top|start"
-                android:layout_marginTop="467dp"
-                android:layout_marginStart="28dp"
-                android:contentDescription="@null"
-                android:src="@drawable/img_gingerbread_heart" />
-
-            <TextView
-                style="@style/BodyTextStyle"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="top|center_horizontal"
-                android:layout_marginTop="463dp"
-                android:layout_marginStart="66dp"
-                android:layout_marginEnd="28dp"
-                android:text="@string/about_app_feature_1" />
-
-            <!-- Пункт 2 -->
-            <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:layout_gravity="top|start"
-                android:layout_marginTop="529dp"
+                android:layout_marginTop="476dp"
                 android:layout_marginStart="28dp"
-                android:contentDescription="@null"
-                android:src="@drawable/img_gingerbread_heart" />
-
-            <TextView
-                style="@style/BodyTextStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="top|center_horizontal"
-                android:layout_marginTop="522dp"
-                android:layout_marginStart="66dp"
                 android:layout_marginEnd="28dp"
-                android:text="@string/about_app_feature_2" />
+                android:orientation="vertical">
 
-            <!-- Пункт 3 -->
-            <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:layout_gravity="top|start"
-                android:layout_marginTop="588dp"
-                android:layout_marginStart="28dp"
-                android:contentDescription="@null"
-                android:src="@drawable/img_gingerbread_heart" />
 
-            <TextView
-                style="@style/BodyTextStyle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="top|center_horizontal"
-                android:layout_marginTop="586dp"
-                android:layout_marginStart="66dp"
-                android:layout_marginEnd="28dp"
-                android:text="@string/about_app_feature_3" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/img_gingerbread_heart" />
+
+                    <TextView
+                        style="@style/BodyTextStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_weight="1"
+                        android:text="@string/about_app_feature_1" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/img_gingerbread_heart" />
+
+                    <TextView
+                        style="@style/BodyTextStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_weight="1"
+                        android:text="@string/about_app_feature_2" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/img_gingerbread_heart" />
+
+                    <TextView
+                        style="@style/BodyTextStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_weight="1"
+                        android:text="@string/about_app_feature_3" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/img_gingerbread_heart" />
+
+                    <TextView
+                        style="@style/BodyTextStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_weight="1"
+                        android:text="@string/about_app_feature_4" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/img_gingerbread_heart" />
+
+                    <TextView
+                        style="@style/BodyTextStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_weight="1"
+                        android:text="@string/about_app_feature_5" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/img_gingerbread_heart" />
+
+                    <TextView
+                        style="@style/BodyTextStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_weight="1"
+                        android:text="@string/about_app_feature_6" />
+                </LinearLayout>
+
+            </LinearLayout>
 
         </FrameLayout>
     </ScrollView>

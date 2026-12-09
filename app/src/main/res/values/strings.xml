@@ -38,11 +38,14 @@
     <string name="button_new_calculation">Новый расчет</string>
     <!-- О приложении -->
     <string name="about_app_name">Калькулятор чаевых</string>
-    <string name="about_app_version">Version: 1.0</string>
+    <string name="about_app_version">Version: 1. 1</string>
     <string name="about_app_description">Приложение поможет вам быстро рассчитать размер чаевых и итоговую сумму к оплате</string>
     <string name="about_app_feature_1">Выбор процента чаевых: 10%, 15%, 20%</string>
     <string name="about_app_feature_2">Мгновенный расчет суммы чаевых</string>
     <string name="about_app_feature_3">История всех расчетов</string>
+    <string name="about_app_feature_4">Вычисление своего процента</string>
+    <string name="about_app_feature_5">Разделение счета</string>
+    <string name="about_app_feature_6">Праздничный интерфейс</string>
     <!-- Об авторе -->
     <string name="author_name">Щукина Анастасия Валерьевна</string>
     <string name="author_group">Группа: 404ИС-23</string>
